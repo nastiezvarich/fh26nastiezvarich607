@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Chat Room
+{% endblock %}
+
+{% block content %}
+    <div class="message-box">
+        <h2>Chat Room: {{ code }}</h2>
+        <div class="inputs">
+            <input id="search-query" placeholder="Search one word" type="text">
+            <button id="search-btn" type="button">Search</button>
+        </div>
+        <div id="search-results" hidden></div>
+        <div class="messages" id="messages"></div>
+        <div class="inputs">
+            <input type="text" name="message" id="message" placeholder="Message" rows="3">
+            <button type="submit" name="send" id="send-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script/main.js') }}"></script>
+
+    <script>
+        const chatHistory = {{ messages | tojson }};
+        chatHistory.forEach(msg => createMessage(msg.name, msg.message));
+    </script>
+{% endblock %}
